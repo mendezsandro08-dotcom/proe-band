@@ -1,11 +1,14 @@
 export const sitio = {
   nombre: "PROE - BAND",
   tipo: "Real (empresa de servicios y suministros industriales)",
-  queHace: "Suministro, empalme, fabricación y mantenimiento técnico de bandas transportadoras y de transmisión de potencia para industrias alimentarias, mineras, agrícolas, canteras y plantas de manufactura.",
-  paraQuien: "industrias alimentarias, mineras, agrícolas, canteras y plantas de manufactura.",
+  queHace:
+    "Suministro, empalme, fabricación y mantenimiento técnico de bandas transportadoras y de transmisión de potencia para industrias alimentarias, mineras, agrícolas, canteras y plantas de manufactura.",
+  paraQuien:
+    "industrias alimentarias, mineras, agrícolas, canteras y plantas de manufactura.",
   personalidad: ["Robusta", "confiable", "técnica"],
   eslogan: "Solidez y tracción que mueven tu industria.",
-  descripcion: "Bandas transportadoras y de transmisión industrial. Asesoría técnica, empalmes y suministros de alta durabilidad para tu industria. Contáctanos hoy.",
+  descripcion:
+    "Bandas transportadoras y de transmisión industrial. Asesoría técnica, empalmes y suministros de alta durabilidad para tu industria. Contáctanos hoy.",
 
   colores: {
     fondo: "#FFFFFF",
@@ -81,7 +84,8 @@ export const sitio = {
     telefono: "0995094698",
     telefonoInternacional: "+593 99 509 4698",
     correo: "contacto@proeband.com",
-    horario: "Lunes a Sábado de 08:00 a 18:00 (Soporte de emergencia para industrias)",
+    horario:
+      "Lunes a Sábado de 08:00 a 18:00 (Soporte de emergencia para industrias)",
     redes: [
       {
         nombre: "Facebook",

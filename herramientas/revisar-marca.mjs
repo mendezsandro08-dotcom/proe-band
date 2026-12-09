@@ -12,7 +12,15 @@ import { basename, dirname, join } from "node:path";
 
 const CSS = "src/styles/global.css";
 const BRIEF = "pack/brief.md";
-const TOKENS = ["fondo", "superficie", "texto", "texto-suave", "borde", "marca", "marca-contraste"];
+const TOKENS = [
+  "fondo",
+  "superficie",
+  "texto",
+  "texto-suave",
+  "borde",
+  "marca",
+  "marca-contraste",
+];
 const PARES = [
   ["texto", "fondo"],
   ["texto", "superficie"],
@@ -27,7 +35,9 @@ const errores = [];
 
 // 1. Colores
 const colores = {};
-for (const [, nombre, valor] of css.matchAll(/--color-([a-z0-9-]+):\s*([^;]+);/g)) {
+for (const [, nombre, valor] of css.matchAll(
+  /--color-([a-z0-9-]+):\s*([^;]+);/g,
+)) {
   colores[nombre] = valor.trim();
 }
 for (const nombre of Object.keys(colores)) {
@@ -38,9 +48,12 @@ for (const nombre of Object.keys(colores)) {
   }
 }
 for (const nombre of TOKENS) {
-  if (!colores[nombre]) errores.push(`Falta el color --color-${nombre} en ${CSS}.`);
+  if (!colores[nombre])
+    errores.push(`Falta el color --color-${nombre} en ${CSS}.`);
   else if (!/^#[0-9a-f]{6}$/i.test(colores[nombre])) {
-    errores.push(`--color-${nombre}: "${colores[nombre]}" debe ser un hex de 6 dígitos (#1a1a1a).`);
+    errores.push(
+      `--color-${nombre}: "${colores[nombre]}" debe ser un hex de 6 dígitos (#1a1a1a).`,
+    );
   }
 }
 
@@ -61,10 +74,13 @@ const tabla = [];
 for (const [frente, fondo] of PARES) {
   const a = colores[frente];
   const b = colores[fondo];
-  if (!/^#[0-9a-f]{6}$/i.test(a ?? "") || !/^#[0-9a-f]{6}$/i.test(b ?? "")) continue;
+  if (!/^#[0-9a-f]{6}$/i.test(a ?? "") || !/^#[0-9a-f]{6}$/i.test(b ?? ""))
+    continue;
   const valor = contraste(a, b);
   const ok = valor >= MINIMO;
-  tabla.push(`  ${ok ? "OK " : "MAL"}  ${frente} sobre ${fondo}: ${valor.toFixed(2)}:1`);
+  tabla.push(
+    `  ${ok ? "OK " : "MAL"}  ${frente} sobre ${fondo}: ${valor.toFixed(2)}:1`,
+  );
   if (!ok) {
     errores.push(
       `Contraste insuficiente: ${frente} (${a}) sobre ${fondo} (${b}) = ${valor.toFixed(2)}:1. Mínimo ${MINIMO}:1.`,
@@ -73,7 +89,9 @@ for (const [frente, fondo] of PARES) {
 }
 
 // 3. Tipografías (las rutas de url() son relativas a global.css)
-for (const [, ruta] of css.matchAll(/url\(\s*["']?([^"')]+\.(?:woff2?|ttf|otf))["']?\s*\)/gi)) {
+for (const [, ruta] of css.matchAll(
+  /url\(\s*["']?([^"')]+\.(?:woff2?|ttf|otf))["']?\s*\)/gi,
+)) {
   if (!existsSync(join(dirname(CSS), ruta))) {
     errores.push(
       `La fuente "${basename(ruta)}" no existe. Copia el archivo en pack/fuentes/ con ese nombre exacto.`,
@@ -88,7 +106,8 @@ console.log(tabla.join("\n"));
 const pendientes = existsSync(BRIEF)
   ? (readFileSync(BRIEF, "utf8").match(/POR DEFINIR/g) ?? []).length
   : 0;
-if (pendientes > 0) console.log(`  Aviso: el brief tiene ${pendientes} campos POR DEFINIR.`);
+if (pendientes > 0)
+  console.log(`  Aviso: el brief tiene ${pendientes} campos POR DEFINIR.`);
 
 if (errores.length > 0) {
   console.error("\nLa marca no cumple los límites del brief:");
