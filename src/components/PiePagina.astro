@@ -1,0 +1,23 @@
+﻿---
+import { sitio } from "../datos/sitio";
+---
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="wordmark" aria-label="PROE-BAND, inicio"><span class="wordmark__mark" aria-hidden="true">P</span><span>PROE<small>BANDAS INDUSTRIALES</small></span></a>
+        <p>{sitio.eslogan} Suministro y servicio técnico para mantener tu operación en marcha.</p>
+      </div>
+      <nav class="footer-links" aria-label="Enlaces del pie de página">
+        {sitio.menu.map((item) => <a href={item.ruta}>{item.texto}</a>)}
+        <a href={`tel:${sitio.contacto.telefonoInternacional.replaceAll(" ", "")}`}>{sitio.contacto.telefonoInternacional}</a>
+        <a href={`mailto:${sitio.contacto.correo}`}>{sitio.contacto.correo}</a>
+        {sitio.contacto.redes.map((red) => <a href={red.url} target="_blank" rel="noreferrer">{red.nombre} &#8599;</a>)}
+      </nav>
+    </div>
+    <div class="footer-bottom"><p>{sitio.contacto.pie}</p><p>Ecuador · {sitio.contacto.horario}</p></div>
+  </div>
+</footer>
+
+
+

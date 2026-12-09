@@ -1,0 +1,24 @@
+﻿---
+import Layout from "../layouts/Layout.astro";
+import { sitio } from "../datos/sitio";
+---
+
+<Layout title={sitio.paginas.inicio.tituloPestana} description={sitio.descripcion}>
+  <section class="hero" aria-labelledby="inicio-titulo">
+    <div class="hero__copy">
+      <p class="eyebrow">Soluciones para la industria ecuatoriana</p>
+      <h1 id="inicio-titulo">Solidez y tracción que mueven tu industria.</h1>
+      <p class="hero__lead">Bandas transportadoras y de transmisión diseñadas para mantener tu operación en movimiento. Asesoría técnica, suministro, empalmes y mantenimiento para cada etapa de tu producción.</p>
+      <div class="hero__actions"><a class="button button--light" href="/contacto">Solicitar cotización <span aria-hidden="true">&#8599;</span></a><a class="button button--outline" href="/servicios">Conocer servicios</a></div>
+      <p class="hero__note">Atención técnica para plantas, canteras, agricultura y manufactura.</p>
+    </div>
+    <div class="hero__photo"><img src="/images/servicio-tecnico.jpg" alt="Técnico trabajando con maquinaria industrial en una planta" fetchpriority="high"/><div class="photo-label"><span class="photo-label__dot"></span> Ingeniería que mantiene tu planta en marcha</div></div>
+  </section>
+  <section class="trust-strip" aria-label="Especialidades"><div><span>01</span><p>Bandas transportadoras</p></div><div><span>02</span><p>Transmisión de potencia</p></div><div><span>03</span><p>Servicio en campo</p></div><div><span>04</span><p>Asesoría especializada</p></div></section>
+  <section class="section" id="soluciones"><div class="section-heading"><div><p class="eyebrow">Soluciones integrales</p><h2>Todo para que tu operación siga avanzando.</h2></div><p>Te acompañamos desde la selección de la banda hasta su instalación y mantenimiento, con atención enfocada en las condiciones reales de tu industria.</p></div><div class="solution-grid"><a class="solution-card" href="/productos"><span class="card-index">01 / PRODUCTOS</span><h3>Bandas para cada aplicación</h3><p>Encuentra bandas transportadoras y de transmisión con materiales y características adecuadas para tu proceso.</p><span class="card-link">Explorar productos <span aria-hidden="true">&#8599;</span></span></a><a class="solution-card solution-card--blue" href="/servicios"><span class="card-index">02 / SERVICIO TÉCNICO</span><h3>Experiencia en cada empalme</h3><p>Instalación, empalme y mantenimiento para ayudar a reducir paradas y extender la vida útil de tus equipos.</p><span class="card-link">Ver servicios <span aria-hidden="true">&#8599;</span></span></a><div class="solution-photo"><img src="/images/banda-industrial.jpg" alt="Línea de producción industrial con equipos y bandas transportadoras" loading="lazy"/><div class="solution-photo__caption"><span>Rendimiento confiable.</span><span>Trabajo continuo.</span></div></div></div></section>
+  <section class="industry-band"><div class="industry-band__inner"><div><p class="eyebrow eyebrow--light">Experiencia multisectorial</p><h2>Entendemos los retos de tu industria.</h2></div><div class="industry-list"><span>Alimentos</span><span>Minería y canteras</span><span>Agricultura</span><span>Manufactura</span></div></div></section>
+  <section class="cta-panel"><div><p class="eyebrow">Hablemos de tu operación</p><h2>¿Necesitas una banda o soporte técnico?</h2><p>Cuéntanos qué necesita tu planta. Te ayudamos a encontrar una solución adecuada.</p></div><a class="button button--light" href="/contacto">Contáctanos <span aria-hidden="true">&#8599;</span></a></section>
+</Layout>
+
+
+

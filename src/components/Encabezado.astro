@@ -1,0 +1,23 @@
+﻿---
+import { sitio } from "../datos/sitio";
+const ruta = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="/" class="wordmark" aria-label="PROE-BAND, inicio"><span class="wordmark__mark" aria-hidden="true">P</span><span>PROE<small>BANDAS INDUSTRIALES</small></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacion-principal">Men&#250;</button>
+    <nav class="site-nav" id="navegacion-principal" aria-label="Navegaci&#243;n principal">
+      {sitio.menu.map((item) => <a href={item.ruta} aria-current={ruta === item.ruta ? "page" : undefined}>{item.texto}</a>)}
+      <a class="nav-cta" href={sitio.navegacion.botonCta.ruta}>{sitio.navegacion.botonCta.texto} &#8599;</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const boton = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const nav = document.querySelector<HTMLElement>("#navegacion-principal");
+  boton?.addEventListener("click", () => {
+    const abierto = boton.getAttribute("aria-expanded") === "true";
+    boton.setAttribute("aria-expanded", String(!abierto));
+    nav?.classList.toggle("is-open", !abierto);
+  });
+</script>

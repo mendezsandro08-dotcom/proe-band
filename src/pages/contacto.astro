@@ -1,0 +1,14 @@
+﻿---
+import Layout from "../layouts/Layout.astro";
+import { sitio } from "../datos/sitio";
+const telefono = sitio.contacto.telefonoInternacional.replaceAll(" ", "");
+---
+
+<Layout title={sitio.paginas.contacto.tituloPestana} description="Solicita asesoría y cotización de bandas industriales con PROE-BAND. Atención en Ecuador.">
+  <section class="contact-hero"><div class="contact-hero__copy"><p class="eyebrow">Contacto PROE-BAND</p><h1>Cuéntanos qué necesita tu operación.</h1><p>Compártenos tu aplicación, medidas y condiciones de trabajo. Nuestro equipo te ayudará a revisar el siguiente paso.</p><a class="button button--light" href={`https://wa.me/${telefono.replace("+", "")}?text=${encodeURIComponent("Hola, necesito información sobre bandas industriales.")}`} target="_blank" rel="noreferrer">Escribir por WhatsApp <span aria-hidden="true">&#8599;</span></a></div><div class="contact-visual"><img src="/images/linea-produccion.jpg" alt="Operario trabajando junto a una banda transportadora industrial" fetchpriority="high"/></div></section>
+  <section class="contact-section"><div class="contact-intro"><p class="eyebrow">Estamos para ayudarte</p><h2>Hablemos directamente.</h2><p>Elige el canal que te resulte más conveniente. Para una cotización más precisa, incluye medidas, tipo de material y una foto del equipo.</p><div class="contact-detail"><span class="contact-detail__icon" aria-hidden="true">&#9742;</span><div><span>Teléfono y WhatsApp</span><a href={`tel:${telefono}`}>{sitio.contacto.telefonoInternacional}</a></div></div><div class="contact-detail"><span class="contact-detail__icon" aria-hidden="true">@</span><div><span>Correo electrónico</span><a href={`mailto:${sitio.contacto.correo}`}>{sitio.contacto.correo}</a></div></div><div class="contact-detail"><span class="contact-detail__icon" aria-hidden="true">&#9201;</span><div><span>Horario de atención</span><p>{sitio.contacto.horario}</p></div></div></div><aside class="contact-card"><p class="eyebrow">Para agilizar tu consulta</p><h3>Cuéntanos estos detalles</h3><ul><li>¿Qué material transporta o qué equipo utiliza la banda?</li><li>Medidas aproximadas y tipo de aplicación.</li><li>Condiciones de trabajo: carga, temperatura y velocidad.</li><li>Ciudad y disponibilidad para una visita técnica.</li></ul><a class="text-link" href={`https://wa.me/${telefono.replace("+", "")}?text=${encodeURIComponent("Hola PROE-BAND, quisiera solicitar una cotización.")}`} target="_blank" rel="noreferrer">Iniciar una conversación <span aria-hidden="true">&#8599;</span></a></aside></section>
+</Layout>
+
+
+
+

@@ -1,0 +1,29 @@
+﻿---
+import "../styles/global.css";
+import Encabezado from "../components/Encabezado.astro";
+import PiePagina from "../components/PiePagina.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Soluciones industriales en bandas transportadoras y de transmisión de potencia." } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#173765" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <Encabezado />
+    <main id="contenido"><slot /></main>
+    <PiePagina />
+  </body>
+</html>
