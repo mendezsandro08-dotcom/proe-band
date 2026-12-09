@@ -1,8 +1,9 @@
 ﻿---
 import "../styles/global.css";
 import Encabezado from "../components/Encabezado.astro";
-import PiePagina from "../components/PiePagina.astro";
 
+import PiePagina from "../components/PiePagina.astro";
+import { sitio } from "../datos/sitio";
 interface Props {
   title: string;
   description?: string;
@@ -18,6 +19,11 @@ const { title, description = "Soluciones industriales en bandas transportadoras 
     <meta name="description" content={description} />
     <meta name="theme-color" content="#173765" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content={sitio.nombre} />
+    <link rel="manifest" href="/site.webmanifest" />
     <title>{title}</title>
   </head>
   <body>
